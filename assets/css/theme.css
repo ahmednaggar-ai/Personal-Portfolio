@@ -454,6 +454,7 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
+    text-decoration: none; /* some cards are <a> links to live sites */
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
