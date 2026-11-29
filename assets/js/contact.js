@@ -1,9 +1,16 @@
 /*
- * Contact form submissions are sent through Web3Forms; the access key is
- * associated with the portfolio owner's email address.
+ * Contact form submissions are sent through EmailJS (https://www.emailjs.com).
+ * The EmailJS template receives the form fields: {{name}}, {{email}},
+ * {{subject}}, {{message}}. Fill in the three IDs below from the dashboard.
  */
 (function () {
     'use strict';
+
+    var EMAILJS = {
+        publicKey: 'igbhuOFZ7bXVoV7PX',  // Account > General > Public Key
+        serviceId: 'service_edp1gpc',  // Email Services > Service ID
+        templateId: 'template_suh3bun'  // Email Templates > Template ID
+    };
 
     var TO = 'ahossamnaggar@gmail.com';
     var form = document.getElementById('contactForm');
@@ -54,18 +61,11 @@
         submitButton.disabled = true;
         submitLabel.textContent = 'Sending...';
 
-        fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            body: new FormData(form)
-        })
-            .then(function (response) {
-                return response.json().then(function (data) {
-                    if (!response.ok || !data.success) {
-                        throw new Error(data.message || 'Web3Forms rejected the submission.');
-                    }
-                    return data;
-                });
-            })
+        var send = window.emailjs
+            ? window.emailjs.sendForm(EMAILJS.serviceId, EMAILJS.templateId, form, { publicKey: EMAILJS.publicKey })
+            : Promise.reject(new Error('EmailJS SDK failed to load.'));
+
+        send
             .then(function () {
                 status.textContent = 'Message sent successfully! I’ll get back to you soon.';
                 status.className = 'contact__status is-ok';
