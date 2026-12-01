@@ -1569,3 +1569,110 @@ html .contact .contact__hint { margin: 14px 0 0; color: var(--text); font-size: 
     .page-loader::after { transition: none; }
     .page-loader__spinner { animation: none; }
 }
+
+/* ==========================================================================
+   Site search results (assets/js/site-search.js) inside the theme's search popup
+   ========================================================================== */
+/* fixed so it opens in view after scrolling; site-search.js sets margin-top to sit under the header */
+.arlo_fn_searchpopup { position: fixed; }
+
+/* Search button in the sticky header */
+.sticky-search {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--heading);
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.sticky-search:hover,
+.sticky-search:focus-visible { color: var(--accent); background: rgba(var(--accent-rgb), 0.1); }
+.sticky-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sticky-search svg { width: 20px; height: 20px; }
+.arlo_fn_searchpopup .search_inner { padding: 70px 0 50px; }
+.site-search__results {
+    max-height: min(420px, 55vh);
+    margin: 18px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+.site-search__results[hidden] { display: none; }
+.site-search__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.site-search__item.is-active { background: rgba(255, 255, 255, 0.07); }
+.site-search__type {
+    flex: 0 0 92px;
+    padding: 3px 0;
+    border-radius: 999px;
+    background: rgba(var(--accent-rgb), 0.18);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+}
+.site-search__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.site-search__title {
+    overflow: hidden;
+    color: #f1f2f4;
+    font-size: 16px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.site-search__title mark {
+    background: none;
+    color: var(--accent);
+}
+.site-search__sub {
+    overflow: hidden;
+    color: #9aa0ab;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.site-search__status {
+    margin: 18px 0 0;
+    color: #9aa0ab;
+    font-size: 15px;
+}
+.site-search__status:empty { display: none; }
+
+/* Flash on the item a search result jumps to */
+.search-hit { animation: searchHit 2.2s ease; border-radius: 10px; }
+@keyframes searchHit {
+    0%, 60% { box-shadow: 0 0 0 3px var(--accent), 0 0 0 10px rgba(var(--accent-rgb), 0.18); }
+    100% { box-shadow: 0 0 0 3px transparent, 0 0 0 10px transparent; }
+}
+@media (max-width: 640px) {
+    .arlo_fn_searchpopup .search_box input[type="text"] { font-size: 20px; height: 70px; line-height: 70px; }
+    .site-search__type { flex-basis: 74px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .search-hit { animation: none; outline: 3px solid var(--accent); }
+}
