@@ -58,11 +58,12 @@
         var card = item.querySelector('.works__card');
         if (!card) return;
         var isLink = card.tagName === 'A';
+        var isStatic = card.classList.contains('works__card--static');
         add('Project',
             text(item.querySelector('.works__title')),
             text(item.querySelector('.works__tag')),
             (item.getAttribute('data-category') || '') + ' ' + text(item.querySelector('.works__url')) + ' project work portfolio',
-            function () {
+            isStatic ? goTo(item) : function () { // static cards have nothing to open, so just scroll to them
                 if (isLink) {
                     close();
                     window.open(card.href, '_blank', 'noopener');

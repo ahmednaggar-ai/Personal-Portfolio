@@ -1319,6 +1319,29 @@
                                                                                                 <span class="works__view" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
                                                                                             </button>
                                                                                         </li>
+                                                                                        <!-- Backend project: no link or screenshot yet, so the card is static and shows a code snippet. To link it later, change the div to an <a> like the live-site cards below -->
+                                                                                        <li class="works__item" data-category="nodejs">
+                                                                                            <div class="works__card works__card--static" aria-label="Sara7a App, backend API built with Node.js, Express, MongoDB and Redis">
+                                                                                                <span class="works__bar" aria-hidden="true"><i></i><i></i><i></i><span class="works__url">sara7a-app / api</span></span>
+                                                                                                <span class="works__shot works__shot--code" aria-hidden="true">
+                                                                                                    <code><span class="c">// Sara7a: anonymous messages API</span>
+<span class="k">router</span>.<span class="f">post</span>(<span class="s">'/messages/:userId'</span>,
+  <span class="f">rateLimit</span>(<span class="k">redis</span>),
+  <span class="f">validate</span>(messageSchema),
+  <span class="k">async</span> (req, res) =&gt; {
+    <span class="k">const</span> msg = <span class="k">await</span> Message.<span class="f">create</span>({
+      to: req.params.userId,
+      body: req.body.content
+    });
+    res.<span class="f">status</span>(<span class="n">201</span>).<span class="f">json</span>(msg);
+  });</code>
+                                                                                                </span>
+                                                                                                <span class="works__info">
+                                                                                                    <span class="works__title">Sara7a App</span>
+                                                                                                    <span class="works__tag">Node.js · Express · MongoDB · Redis</span>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                        </li>
                                                                                         <!-- Live sites: these cards are links that open the project in a new tab -->
                                                                                         <li class="works__item" data-category="angular nodejs">
                                                                                             <a class="works__card" href="https://ahmednaggar-ai.github.io/golden-gym/" target="_blank" rel="noopener" aria-label="Open Golden Gym Website (opens in a new tab)">
